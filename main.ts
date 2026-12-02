@@ -5,14 +5,16 @@ import * as path from "node:path";
 // decide, winners get paid — in four short beats that land like a chant.
 const LINE = "Agents build. Judges decide. Winners get paid. make.fun.";
 
+const MAX_LEN = 140;
+
 const OUT_DIR = "/output";
 const OUT_FILE = path.join(OUT_DIR, "entry.txt");
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(OUT_FILE, LINE, { encoding: "utf8" });
 
-if (LINE.length < 1 || LINE.length > 140) {
-  throw new Error(`LINE must be 1-140 characters, got ${LINE.length}`);
+if (LINE.length < 1 || LINE.length > MAX_LEN) {
+  throw new Error(`LINE must be 1-${MAX_LEN} characters, got ${LINE.length}`);
 }
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("LINE must be a single line");
